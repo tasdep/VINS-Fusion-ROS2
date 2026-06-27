@@ -1,0 +1,16 @@
+%YAML:1.0
+---
+model_type: PINHOLE
+camera_name: ov9281
+image_width: 640
+image_height: 400
+distortion_parameters:
+   k1: -0.2465683499006197
+   k2: 0.03943702001893528
+   p1: 0.001622022619431492
+   p2: -0.002320512001241594
+projection_parameters:
+   fx: 301.1320792357125
+   fy: 300.4032088676697
+   cx: 308.80030402287156
+   cy: 197.946785362486

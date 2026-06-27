@@ -1,0 +1,51 @@
+%YAML:1.0
+
+# Drone OV9281 monocular + PX4 IMU config for Jazzy smoke/comparison tests.
+imu: 1
+num_of_cam: 1
+
+imu_topic: "/imu/data"
+image0_topic: "/camera/image_raw"
+image1_topic: "/camera/image_raw"
+output_path: "/tmp/vins_drone_output/"
+
+cam0_calib: "cam0_pinhole.yaml"
+cam1_calib: "cam0_pinhole.yaml"
+image_width: 640
+image_height: 400
+
+estimate_extrinsic: 0
+body_T_cam0: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [-0.00902258,  0.01804608,  0.99979645,  0.02944678,
+          -0.99990773,  0.00999115, -0.00920392, -0.03014340,
+          -0.01015521, -0.99978724,  0.01795427, -0.03845542,
+           0.0,         0.0,         0.0,         1.0]
+
+multiple_thread: 1
+
+max_cnt: 120
+min_dist: 25
+freq: 15
+F_threshold: 1.0
+show_track: 0
+flow_back: 1
+
+max_solver_time: 0.04
+max_num_iterations: 8
+keyframe_parallax: 10.0
+
+acc_n: 0.002
+gyr_n: 0.00017
+acc_w: 0.003
+gyr_w: 0.00002
+g_norm: 9.8065
+
+estimate_td: 0
+td: 0.0038410107940912595
+
+load_previous_pose_graph: 0
+pose_graph_save_path: "/tmp/vins_drone_output/pose_graph/"
+save_image: 0
