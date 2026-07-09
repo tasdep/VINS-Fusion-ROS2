@@ -11,6 +11,7 @@
 
 double INIT_DEPTH;
 double MIN_PARALLAX;
+double FOCAL_LENGTH = 460.0;
 double ACC_N, ACC_W;
 double GYR_N, GYR_W;
 
@@ -116,6 +117,11 @@ void readParameters(std::string config_file)
 
     SOLVER_TIME = fsSettings["max_solver_time"];
     NUM_ITERATIONS = fsSettings["max_num_iterations"];
+    if (!fsSettings["focal_length"].empty())
+    {
+        FOCAL_LENGTH = static_cast<double>(fsSettings["focal_length"]);
+        ROS_INFO("focal length: %f", FOCAL_LENGTH);
+    }
     MIN_PARALLAX = fsSettings["keyframe_parallax"];
     MIN_PARALLAX = MIN_PARALLAX / FOCAL_LENGTH;
 

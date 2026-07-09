@@ -13,6 +13,7 @@ cam0_calib: "cam0_pinhole.yaml"
 cam1_calib: "cam0_pinhole.yaml"
 image_width: 640
 image_height: 400
+focal_length: 300.8
 
 estimate_extrinsic: 0
 body_T_cam0: !!opencv-matrix
